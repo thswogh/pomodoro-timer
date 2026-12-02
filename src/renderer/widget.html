@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>뽀모도로 위젯</title>
+  <link rel="stylesheet" href="dial.css" />
+  <link rel="stylesheet" href="widget.css" />
+</head>
+<body data-mode="focus">
+  <div class="widget bezel" id="widget" title="더블클릭하면 크게 열려요">
+    <div class="face">
+      <svg id="dial" class="dial"></svg>
+    </div>
+    <div class="info">
+      <span class="label" id="label">집중</span>
+      <span class="time" id="time">25:00</span>
+    </div>
+    <button class="open-btn" id="btnOpen" title="크게 보기">
+      <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    </button>
+  </div>
+  <script src="dial.js"></script>
+  <script src="widget.js"></script>
+</body>
+</html>

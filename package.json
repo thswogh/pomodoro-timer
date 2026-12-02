@@ -1,0 +1,60 @@
+{
+  "name": "pomodoro-timer",
+  "productName": "Pomodoro",
+  "version": "1.0.0",
+  "description": "미니멀 다크 뽀모도로 타이머",
+  "main": "src/main.js",
+  "author": "Pomodoro",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "dist": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg --arm64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.pomodoro.timer",
+    "productName": "Pomodoro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "afterPack": "scripts/adhoc-sign.js",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "artifactName": "Pomodoro-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Pomodoro ${version}"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "뽀모도로 타이머",
+      "artifactName": "Pomodoro-Setup-${version}.${ext}"
+    }
+  }
+}
