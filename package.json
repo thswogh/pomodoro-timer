@@ -10,7 +10,7 @@
     "start": "electron .",
     "icon": "node scripts/make-icon.js",
     "dist": "electron-builder --win nsis",
-    "dist:mac": "electron-builder --mac dmg --arm64"
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never"
   },
   "devDependencies": {
     "electron": "33.2.1",
