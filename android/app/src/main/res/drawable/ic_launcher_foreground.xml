@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 데스크톱 앱과 같은 토마토 아이콘 (108dp 적응형 아이콘, 안전 영역 66dp 안) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 몸통 (어두운 부분) -->
+    <path
+        android:fillColor="#E24E42"
+        android:pathData="M24,55.8 a30,27.6 0 1,0 60,0 a30,27.6 0 1,0 -60,0 Z" />
+
+    <!-- 몸통 (밝은 부분, 몸통 모양으로 자름) -->
+    <group>
+        <clip-path android:pathData="M24,55.8 a30,27.6 0 1,0 60,0 a30,27.6 0 1,0 -60,0 Z" />
+        <path
+            android:fillColor="#FF6B5B"
+            android:pathData="M30,60 a27.6,24 0 1,0 55.2,0 a27.6,24 0 1,0 -55.2,0 Z" />
+    </group>
+
+    <!-- 하이라이트 -->
+    <group
+        android:pivotX="40.8"
+        android:pivotY="45.6"
+        android:rotation="34.4">
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M35.4,45.6 a5.4,9 0 1,0 10.8,0 a5.4,9 0 1,0 -10.8,0 Z" />
+    </group>
+
+    <!-- 잎 -->
+    <path
+        android:fillColor="#4CC9A0"
+        android:pathData="M42,30.6 a12,3.9 0 1,0 24,0 a12,3.9 0 1,0 -24,0 Z" />
+    <group
+        android:pivotX="46.8"
+        android:pivotY="31.8"
+        android:rotation="31.5">
+        <path
+            android:fillColor="#4CC9A0"
+            android:pathData="M37.8,31.8 a9,3.3 0 1,0 18,0 a9,3.3 0 1,0 -18,0 Z" />
+    </group>
+    <group
+        android:pivotX="61.2"
+        android:pivotY="31.8"
+        android:rotation="-31.5">
+        <path
+            android:fillColor="#4CC9A0"
+            android:pathData="M52.2,31.8 a9,3.3 0 1,0 18,0 a9,3.3 0 1,0 -18,0 Z" />
+    </group>
+
+    <!-- 꼭지 -->
+    <path
+        android:fillColor="#4CC9A0"
+        android:pathData="M52.5,21 h3 v9.6 h-3 Z" />
+</vector>

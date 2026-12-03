@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF151618</color>
+    <color name="icon_bg">#FFF6F6F3</color>
+
+    <style name="Theme.Pomodoro" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">#FFE53B30</item>
+    </style>
+</resources>
