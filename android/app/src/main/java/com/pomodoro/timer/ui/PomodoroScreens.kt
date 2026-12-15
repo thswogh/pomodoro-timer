@@ -79,6 +79,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -639,6 +641,7 @@ private fun FullscreenTimer(s: TimerState, remaining: Long, onToggle: () -> Unit
 private fun SettingsSheet(s: TimerState, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
     val accent = Color(s.mode.color)
+    var showLicenses by remember { mutableStateOf(false) }
 
     // 권한 화면에서 돌아왔을 때 다시 확인
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -732,6 +735,105 @@ private fun SettingsSheet(s: TimerState, onDismiss: () -> Unit) {
                     .clickable { TimerEngine.resetStats() }
                     .padding(vertical = 8.dp, horizontal = 4.dp),
             )
+
+            SectionTitle("정보")
+            Text(
+                "오픈소스 라이선스",
+                color = TextC,
+                fontSize = 15.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { showLicenses = true }
+                    .padding(vertical = 10.dp, horizontal = 4.dp),
+            )
+            Text(
+                "Pomodoro® 는 Francesco Cirillo의 등록 상표이며, 이 앱은 그와 관련이 없는 독립 프로젝트예요.",
+                color = Faint,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
+
+    if (showLicenses) LicensesDialog(onDismiss = { showLicenses = false })
+}
+
+/** 앱에 포함된 오픈소스 라이브러리와 라이선스 전문 */
+private val OPEN_SOURCE_LIBS = listOf(
+    "AndroidX Core" to "© The Android Open Source Project",
+    "AndroidX Activity" to "© The Android Open Source Project",
+    "AndroidX Lifecycle" to "© The Android Open Source Project",
+    "Jetpack Compose (UI · Material 3)" to "© The Android Open Source Project",
+    "Kotlin 표준 라이브러리" to "© JetBrains s.r.o. and Kotlin Programming Language contributors",
+    "Kotlin Coroutines" to "© JetBrains s.r.o. and Kotlin Programming Language contributors",
+)
+
+@Composable
+private fun LicensesDialog(onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    val apache = remember {
+        runCatching {
+            ctx.resources.openRawResource(R.raw.apache_license_2_0).bufferedReader().use { it.readText() }
+        }.getOrDefault("")
+    }
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(Surface1)
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 22.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "오픈소스 라이선스",
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextC,
+                    modifier = Modifier.weight(1f),
+                )
+                Box(
+                    Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onDismiss),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(painterResource(R.drawable.ic_close), contentDescription = "닫기", tint = Muted)
+                }
+            }
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 22.dp)
+                    .padding(bottom = 28.dp),
+            ) {
+                SectionTitle("이 앱")
+                Text(
+                    "뽀모도로 타이머 © 2026 thswogh\nMIT 라이선스로 배포돼요.\ngithub.com/thswogh/pomodoro-timer",
+                    color = TextC,
+                    fontSize = 14.sp,
+                    lineHeight = 21.sp,
+                )
+
+                SectionTitle("포함된 라이브러리 (Apache License 2.0)")
+                OPEN_SOURCE_LIBS.forEach { (name, owner) ->
+                    Column(Modifier.padding(vertical = 6.dp)) {
+                        Text(name, color = TextC, fontSize = 14.sp)
+                        Text(owner, color = Faint, fontSize = 12.sp)
+                    }
+                }
+
+                SectionTitle("Apache License 2.0 전문")
+                Text(apache, color = Muted, fontSize = 11.sp, lineHeight = 16.sp)
+            }
         }
     }
 }

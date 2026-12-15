@@ -178,3 +178,17 @@ npm run dist:mac   # macOS arm64 DMG → dist/    (macOS에서 실행)
 안드로이드 앱은 `android/` 폴더에 있어요 (Kotlin + Jetpack Compose). Android Studio로 열거나 `cd android && ./gradlew assembleDebug` 로 빌드합니다.
 
 `v*` 형식의 태그를 푸시하면 GitHub Actions가 macOS DMG와 안드로이드 APK를 빌드해서 Releases에 올립니다.
+
+---
+
+## 📄 라이선스
+
+이 프로젝트는 [MIT 라이선스](LICENSE)로 배포돼요. 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있어요.
+
+앱에 포함된 오픈소스 라이브러리의 라이선스는 각 앱 안에서 볼 수 있어요.
+(안드로이드: 설정 → 오픈소스 라이선스 · 데스크톱: 설치 폴더의 `LICENSE.electron.txt`, `LICENSES.chromium.html`)
+
+## 상표 안내
+
+Pomodoro® 와 Pomodoro Technique® 는 Francesco Cirillo의 등록 상표예요.
+이 앱은 뽀모도로 기법에서 영감을 받은 독립 프로젝트로, Francesco Cirillo 및 Cirillo Company와 관련이 없고 그들의 승인이나 후원을 받지 않았어요.
