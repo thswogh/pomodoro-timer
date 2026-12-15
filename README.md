@@ -27,9 +27,9 @@
 
 | 컴퓨터 | 받을 파일 |
 |---|---|
-| Windows 10 / 11 (64비트) | `Pomodoro-Setup-1.0.0.exe` |
-| Mac (Apple Silicon: M1, M2, M3, M4 …) | `Pomodoro-1.0.0-mac-arm64.dmg` |
-| 안드로이드 폰 (갤럭시 등, Android 8.0 이상) | `Pomodoro-1.0.0-android.apk` |
+| Windows 10 / 11 (64비트) | `Pomodoro-Setup-1.1.0.exe` |
+| Mac (Apple Silicon: M1, M2, M3, M4 …) | `Pomodoro-1.1.0-mac-arm64.dmg` |
+| 안드로이드 폰 (갤럭시 등, Android 8.0 이상) | `Pomodoro-1.1.0-android.apk` |
 
 > **내 맥이 Apple Silicon인지 확인하는 법**
 > 화면 왼쪽 위  메뉴 → **이 Mac에 관하여** → **칩** 항목이 `Apple M1`, `Apple M2` 처럼 나오면 Apple Silicon입니다.
@@ -41,7 +41,7 @@
 
 ### 1. 설치
 
-1. `Pomodoro-1.0.0-mac-arm64.dmg` 파일을 다운로드합니다.
+1. `Pomodoro-1.1.0-mac-arm64.dmg` 파일을 다운로드합니다.
 2. 다운로드한 dmg 파일을 더블클릭해서 엽니다.
 3. 열린 창에서 **Pomodoro** 아이콘을 옆의 **Applications(응용 프로그램)** 폴더로 드래그합니다.
 4. Finder 사이드바에서 dmg를 꺼내기(⏏) 해도 됩니다.
@@ -86,7 +86,7 @@ xattr -cr /Applications/Pomodoro.app
 
 ### 1. 설치
 
-1. `Pomodoro-Setup-1.0.0.exe` 파일을 다운로드합니다.
+1. `Pomodoro-Setup-1.1.0.exe` 파일을 다운로드합니다.
    - 브라우저(특히 Edge)가 *"일반적으로 다운로드되지 않는 파일"* 이라고 경고하면,
      다운로드 항목의 **⋯** → **유지** → **추가 정보 표시** → **그래도 계속** 을 선택합니다.
 2. 다운로드한 파일을 더블클릭해서 실행합니다.
@@ -119,7 +119,7 @@ xattr -cr /Applications/Pomodoro.app
 
 ### 1. 설치
 
-1. **폰에서** [Releases 페이지](https://github.com/thswogh/pomodoro-timer/releases/latest)를 열고 **Assets** 의 `Pomodoro-1.0.0-android.apk` 를 누릅니다.
+1. **폰에서** [Releases 페이지](https://github.com/thswogh/pomodoro-timer/releases/latest)를 열고 **Assets** 의 `Pomodoro-1.1.0-android.apk` 를 누릅니다.
    - "이 유형의 파일은 기기에 손상을 줄 수 있습니다" 라고 나오면 **다운로드** 를 누릅니다.
 2. 다운로드가 끝나면 알림이나 **내 파일 → 다운로드** 에서 apk 파일을 누릅니다.
 3. *"보안을 위해 휴대전화에서 이 출처의 알 수 없는 앱을 설치할 수 없습니다"* 가 뜨면
