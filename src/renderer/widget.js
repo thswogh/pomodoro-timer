@@ -11,6 +11,7 @@ window.api.onWidgetState((s) => {
   dial.setMinutes(s.minutes, s.color);
   timeEl.textContent = s.text;
   labelEl.textContent = s.running ? s.label : '일시정지';
+  labelEl.style.color = s.mode === 'focus' && s.running ? `color-mix(in srgb, ${s.color} 80%, white)` : '';
   document.body.dataset.mode = s.mode;
   document.body.classList.toggle('running', s.running);
   widgetEl.title = (s.task ? `${s.task}\n` : '') + '손잡이: 시작/일시정지 · 더블클릭: 크게 보기';

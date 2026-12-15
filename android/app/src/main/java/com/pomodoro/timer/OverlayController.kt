@@ -106,7 +106,7 @@ class OverlayController(private val ctx: Context) {
 
     fun update(s: TimerState) {
         val rem = s.remainingMs()
-        dial?.setState(rem / 60_000f, s.mode.color, s.running)
+        dial?.setState(rem / 60_000f, s.colorOf(), s.running)
         time?.text = if (s.running) formatTime(rem) else "일시정지 ${formatTime(rem)}"
         time?.alpha = if (s.running) 1f else 0.7f
     }

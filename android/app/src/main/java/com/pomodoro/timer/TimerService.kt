@@ -96,6 +96,11 @@ class TimerService : Service() {
 
     private fun render(s: TimerState) {
         if (stopping) return
+        // 집중 사운드: 집중 시간이 실제로 도는 동안에만
+        FocusSound.sync(
+            if (s.running && s.mode == Mode.FOCUS) s.settings.ambient else null,
+            s.settings.ambientVolume,
+        )
         if (!s.active) {
             stopping = true
             running = false
@@ -106,7 +111,7 @@ class TimerService : Service() {
         }
 
         // 알림: 상태가 바뀌거나 진행 막대가 15초 이상 움직였을 때만 갱신
-        val key = "${s.mode}|${s.running}|${s.endAt}|${s.pausedRemaining}|${s.activeTaskId}|${s.remainingMs() / 15_000}"
+        val key = "${s.mode}|${s.running}|${s.endAt}|${s.pausedRemaining}|${s.activeTaskId}|${s.colorOf()}|${s.remainingMs() / 15_000}"
         if (key != lastNotifKey) {
             lastNotifKey = key
             Notifications.updateTimer(this, s)
@@ -127,6 +132,7 @@ class TimerService : Service() {
         running = false
         scope.cancel()
         overlay.hide()
+        FocusSound.sync(null, 0f)
         super.onDestroy()
     }
 }

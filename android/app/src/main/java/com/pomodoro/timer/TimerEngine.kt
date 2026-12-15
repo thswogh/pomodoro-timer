@@ -121,9 +121,11 @@ object TimerEngine {
             var cycle = st.cycleCount
             if (s.mode == Mode.FOCUS) {
                 cycle += 1
+                val day = today()
                 st = st.copy(
                     statsCount = st.statsCount + 1,
                     tasks = st.tasks.map { if (it.id == st.activeTaskId) it.copy(count = it.count + 1) else it },
+                    history = st.history + (day to (st.history[day] ?: 0) + 1),
                 )
             } else if (s.mode == Mode.LONG) {
                 cycle = 0
@@ -201,6 +203,7 @@ object TimerEngine {
                 short = n.short.coerceIn(1, MAX_MINUTES),
                 long = n.long.coerceIn(1, MAX_MINUTES),
                 interval = n.interval.coerceIn(2, 12),
+                ambientVolume = n.ambientVolume.coerceIn(0f, 1f),
             )
             val base = s.copy(settings = clamped)
             // 진행 중인 세션이 없으면 현재 모드 시간을 새 설정으로 맞춤
@@ -213,7 +216,7 @@ object TimerEngine {
     }
 
     fun resetStats() {
-        update { s -> s.copy(statsDate = today(), statsCount = 0, cycleCount = 0) }
+        update { s -> s.copy(statsDate = today(), statsCount = 0, cycleCount = 0, history = s.history - today()) }
     }
 
     fun refreshDay() {
@@ -284,6 +287,11 @@ object TimerEngine {
             .putBoolean("sound", s.settings.sound)
             .putBoolean("vibrate", s.settings.vibrate)
             .putBoolean("overlay", s.settings.overlay)
+            .putString("focusColor", s.settings.focusColor.name)
+            .putString("ambient", s.settings.ambient.name)
+            .putString("ambientLast", s.settings.ambientLast.name)
+            .putFloat("ambientVolume", s.settings.ambientVolume)
+            .putString("history", JSONObject(s.history as Map<*, *>).toString())
             .putInt("cycleCount", s.cycleCount)
             .putString("tasks", arr.toString())
             .putString("activeTaskId", s.activeTaskId)
@@ -302,7 +310,20 @@ object TimerEngine {
             sound = prefs.getBoolean("sound", d.sound),
             vibrate = prefs.getBoolean("vibrate", d.vibrate),
             overlay = prefs.getBoolean("overlay", d.overlay),
+            focusColor = enumPref("focusColor", d.focusColor),
+            ambient = enumPref("ambient", d.ambient),
+            ambientLast = enumPref("ambientLast", d.ambientLast),
+            ambientVolume = prefs.getFloat("ambientVolume", d.ambientVolume),
         )
+        val statsDate = prefs.getString("statsDate", "") ?: ""
+        val statsCount = prefs.getInt("statsCount", 0)
+        val history = runCatching {
+            val o = JSONObject(prefs.getString("history", null) ?: error("none"))
+            o.keys().asSequence().associateWith { o.optInt(it) }
+        }.getOrElse {
+            // 기록 기능 이전 버전: 오늘 개수만 옮겨 옴
+            if (statsDate == today() && statsCount > 0) mapOf(today() to statsCount) else emptyMap()
+        }
         val tasks = runCatching {
             val a = JSONArray(prefs.getString("tasks", "[]") ?: "[]")
             List(a.length()) { i ->
@@ -323,9 +344,13 @@ object TimerEngine {
                 cycleCount = prefs.getInt("cycleCount", 0),
                 tasks = tasks,
                 activeTaskId = prefs.getString("activeTaskId", null),
-                statsDate = prefs.getString("statsDate", "") ?: "",
-                statsCount = prefs.getInt("statsCount", 0),
+                statsDate = statsDate,
+                statsCount = statsCount,
+                history = history,
             ),
         )
     }
+
+    private inline fun <reified E : Enum<E>> enumPref(key: String, default: E): E =
+        runCatching { enumValueOf<E>(prefs.getString(key, null) ?: default.name) }.getOrDefault(default)
 }

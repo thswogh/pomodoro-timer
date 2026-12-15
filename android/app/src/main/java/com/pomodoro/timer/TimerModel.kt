@@ -9,6 +9,24 @@ enum class Mode(val label: String, val color: Int) {
     LONG("긴 휴식", 0xFF3A78D8.toInt()),
 }
 
+/** 집중 모드 원판 색 (휴식 색은 모드 구분을 위해 고정) */
+enum class FocusColor(val label: String, val argb: Int, val darkText: Boolean = false) {
+    RED("토마토", 0xFFE53B30.toInt()),
+    ORANGE("오렌지", 0xFFF0761C.toInt()),
+    YELLOW("레몬", 0xFFEAB308.toInt(), darkText = true),
+    GREEN("라임", 0xFF3FA34D.toInt()),
+    BLUE("블루", 0xFF2F7BE5.toInt()),
+    PURPLE("퍼플", 0xFF8B5CF6.toInt()),
+}
+
+/** 집중하는 동안 깔리는 소리 (코드로 합성) */
+enum class Ambient(val label: String) {
+    OFF("끄기"),
+    RAIN("빗소리"),
+    TICK("시계 째깍"),
+    NOISE("백색소음"),
+}
+
 data class TimerSettings(
     val focus: Int = 25,
     val short: Int = 5,
@@ -17,6 +35,10 @@ data class TimerSettings(
     val sound: Boolean = true,
     val vibrate: Boolean = true,
     val overlay: Boolean = true,
+    val focusColor: FocusColor = FocusColor.RED,
+    val ambient: Ambient = Ambient.OFF,
+    val ambientLast: Ambient = Ambient.RAIN,
+    val ambientVolume: Float = 0.5f,
 ) {
     fun minutes(mode: Mode): Int = when (mode) {
         Mode.FOCUS -> focus
@@ -49,8 +71,16 @@ data class TimerState(
     val activeTaskId: String? = null,
     val statsDate: String = "",
     val statsCount: Int = 0,
+    /** 날짜(YYYY-MM-DD)별 완료한 집중 수 — 잔디·연속 기록용 */
+    val history: Map<String, Int> = emptyMap(),
 ) {
     fun durationMs(m: Mode = mode): Long = settings.minutes(m) * 60_000L
+
+    /** 원판·강조 색 (집중은 사용자가 고른 색) */
+    fun colorOf(m: Mode = mode): Int = if (m == Mode.FOCUS) settings.focusColor.argb else m.color
+
+    /** 강조 색 위에 올릴 글자색이 어두워야 하는지 (노란색 등) */
+    fun darkOnAccent(m: Mode = mode): Boolean = m == Mode.FOCUS && settings.focusColor.darkText
 
     fun remainingMs(now: Long = System.currentTimeMillis()): Long =
         if (running) (endAt - now).coerceAtLeast(0L) else pausedRemaining

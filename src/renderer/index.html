@@ -41,6 +41,9 @@
   </nav>
 
   <section class="timer">
+    <button class="ambient-btn" id="btnAmbient" title="집중 사운드">
+      <svg class="ico-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+    </button>
     <div class="bezel">
       <svg id="dial" class="dial" aria-label="타이머 다이얼"></svg>
     </div>
@@ -68,14 +71,35 @@
 
   <section class="tasks">
     <div class="tasks-head">
-      <h2>할 일</h2>
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-tab="tasks">할 일</button>
+        <button class="panel-tab" data-tab="history">기록 <span class="streak-chip" id="streakChip"></span></button>
+      </div>
       <button class="text-btn" id="btnClearDone">완료 항목 지우기</button>
     </div>
-    <form id="taskForm" class="task-form" autocomplete="off">
-      <input id="taskInput" type="text" maxlength="80" placeholder="할 일을 입력하고 Enter" />
-    </form>
-    <ul id="taskList" class="task-list"></ul>
-    <p class="empty" id="taskEmpty">아직 할 일이 없어요. 집중할 작업을 추가해 보세요.</p>
+    <div class="tab-pane" id="paneTasks">
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input id="taskInput" type="text" maxlength="80" placeholder="할 일을 입력하고 Enter" />
+      </form>
+      <ul id="taskList" class="task-list"></ul>
+      <p class="empty" id="taskEmpty">아직 할 일이 없어요. 집중할 작업을 추가해 보세요.</p>
+    </div>
+    <div class="tab-pane history" id="paneHistory" hidden>
+      <div class="hist-stats">
+        <div><b id="histStreak">0일</b><span>🔥 연속</span></div>
+        <div><b id="histBest">0일</b><span>최고 연속</span></div>
+        <div><b id="histWeek">0개</b><span>이번 주</span></div>
+        <div><b id="histTotal">0개</b><span>전체</span></div>
+      </div>
+      <div class="grass-wrap">
+        <div class="grass-days"><span>월</span><span></span><span>수</span><span></span><span>금</span><span></span><span></span></div>
+        <div class="grass-main">
+          <div class="grass-months" id="grassMonths"></div>
+          <div class="grass" id="grass"></div>
+        </div>
+      </div>
+      <p class="hist-msg" id="histMessage"></p>
+    </div>
   </section>
 
   <!-- ===== 설정 ===== -->
@@ -111,6 +135,17 @@
       <label class="row">Windows 알림
         <input type="checkbox" class="switch" id="setNotify" />
       </label>
+
+      <h3>원판 색 (집중)</h3>
+      <div class="swatches" id="colorSwatches"></div>
+      <p class="sub-hint">휴식 시간은 모드를 구분하기 쉽도록 초록·파랑으로 유지돼요.</p>
+
+      <h3>집중 사운드</h3>
+      <div class="segments" id="ambientChoices"></div>
+      <label class="row">사운드 음량
+        <input type="range" id="setAmbientVolume" min="0" max="1" step="0.05" />
+      </label>
+      <p class="sub-hint">집중 시간이 도는 동안에만 재생돼요. 다이얼 옆 버튼으로 바로 켜고 끌 수 있어요.</p>
 
       <p class="hint">
         다이얼을 드래그해서 시간을 맞추고, 가운데 손잡이를 누르면 시작/일시정지돼요.<br />

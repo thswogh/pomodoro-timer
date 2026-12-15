@@ -85,7 +85,7 @@ object Notifications {
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setColor(s.mode.color)
+            .setColor(s.colorOf())
             .setContentIntent(openAppIntent(ctx))
             .setProgress((dur / 1000).toInt(), ((dur - rem) / 1000).toInt(), false)
 
