@@ -1,0 +1,43 @@
+name: Collect download stats
+
+on:
+  schedule:
+    - cron: '30 14 * * *' # 매일 23:30 KST (GitHub 사정으로 조금 늦게 돌 수 있어요)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # 방문 통계는 관리 권한이 필요해서 기본 토큰으로는 못 읽어요. 시크릿이 없으면 다운로드만 기록해요.
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: node scripts/collect-stats.mjs
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "stats: $(TZ=Asia/Seoul date +%F) 다운로드·방문 기록"
+          git pull --rebase --autostash
+          git push

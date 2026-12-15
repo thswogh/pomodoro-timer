@@ -155,6 +155,13 @@ xattr -cr /Applications/Pomodoro.app
 
 ---
 
+## 📊 다운로드 통계
+
+설치 파일 다운로드 수는 GitHub Actions가 매일 [stats/](stats/README.md) 폴더에 기록해요.
+(GitHub는 방문 통계를 14일치만 보여 주기 때문에, 여기 쌓아 두면 전체 추이를 볼 수 있어요.)
+
+---
+
 ## 🛠 직접 빌드하기 (개발자용)
 
 [Node.js](https://nodejs.org/) 18 이상이 필요합니다.
