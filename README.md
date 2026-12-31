@@ -196,12 +196,12 @@ xattr -cr /Applications/Pomodoro.app
 
 ## 🛠 직접 빌드하기 (개발자용)
 
-[Node.js](https://nodejs.org/) 18 이상이 필요합니다.
+[Node.js](https://nodejs.org/) LTS가 필요합니다. 자세한 준비 방법은 [DEVELOPMENT.md](DEVELOPMENT.md)에 있어요.
 
 ```sh
 git clone https://github.com/thswogh/pomodoro-timer.git
 cd pomodoro-timer
-npm install
+node scripts/setup.mjs   # 패키지 설치와 준비 확인
 npm start          # 개발 모드로 실행
 npm run dist       # Windows 설치 파일 → dist/  (Windows에서 실행)
 npm run dist:mac   # macOS arm64 DMG → dist/    (macOS에서 실행)

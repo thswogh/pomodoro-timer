@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +24,7 @@ ok(`Node.js ${process.versions.node}`);
 
 console.log('\n패키지를 설치해요 (몇 분 걸릴 수 있어요)');
 execSync('npm ci', { cwd: root, stdio: 'inherit' });
+await installElectron();
 ok('데스크톱 앱 준비 끝: npm start');
 
 console.log('\n안드로이드 (폰 앱을 고칠 때만 필요해요)');
@@ -60,3 +62,33 @@ const keyFile = key && path.resolve(at('android/app'), key[1].trim().replace(/\\
 if (!keyFile) todo('서명 키 설정이 없어요. 테스트 빌드는 되지만 배포용 APK는 못 만들어요. (DEVELOPMENT.md 참고)');
 else if (!fs.existsSync(keyFile)) todo('서명 키 파일을 못 찾았어요. local.properties 의 POMO_STORE_FILE 을 새 위치로 고치세요.');
 else ok('배포용 서명 키 확인');
+
+// 최신 npm은 패키지의 설치 스크립트를 막고, 최신 Node.js에서는 Electron의 압축 풀기가 중간에 멈춘다.
+// 그래서 설치가 덜 됐으면 여기서 직접 받아서 운영체제의 도구로 푼다.
+async function installElectron() {
+  const dir = at('node_modules/electron');
+  const exe = { win32: 'electron.exe', darwin: 'Electron.app/Contents/MacOS/Electron' }[process.platform] ?? 'electron';
+  const ready = () => fs.existsSync(path.join(dir, 'path.txt')) && fs.existsSync(path.join(dir, 'dist', exe));
+  if (ready()) return;
+
+  console.log('Electron 본체를 받아요 (약 110MB)');
+  const require = createRequire(path.join(dir, 'package.json'));
+  const { downloadArtifact } = require('@electron/get');
+  const zip = await downloadArtifact({
+    version: require('./package.json').version,
+    artifactName: 'electron',
+    platform: process.platform,
+    arch: process.arch,
+    checksums: require('./checksums.json'),
+  });
+  const dist = path.join(dir, 'dist');
+  fs.rmSync(dist, { recursive: true, force: true });
+  fs.mkdirSync(dist, { recursive: true });
+  if (process.platform === 'win32') {
+    // Git Bash의 tar는 zip을 못 풀어서 Windows에 들어 있는 tar를 쓴다.
+    execFileSync(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-xf', zip, '-C', dist]);
+  } else if (process.platform === 'darwin') execFileSync('ditto', ['-xk', zip, dist]);
+  else execFileSync('unzip', ['-q', zip, '-d', dist]);
+  fs.writeFileSync(path.join(dir, 'path.txt'), exe);
+  if (!ready()) throw new Error('Electron 본체를 준비하지 못했어요.');
+}
