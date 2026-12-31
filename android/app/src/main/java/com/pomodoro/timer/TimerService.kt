@@ -117,9 +117,9 @@ class TimerService : Service() {
             Notifications.updateTimer(this, s)
         }
 
-        val showOverlay = s.settings.overlay &&
-            Settings.canDrawOverlays(this) &&
-            !AppVisibility.foreground.value
+        val inApp = AppVisibility.foreground.value
+        if (inApp) overlay.dismissed = false // 앱을 다시 열면 닫았던 미니 다이얼을 되살린다
+        val showOverlay = s.settings.overlay && Settings.canDrawOverlays(this) && !inApp
         if (showOverlay) {
             overlay.show()
             overlay.update(s)

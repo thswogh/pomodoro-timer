@@ -12,3 +12,8 @@ android/local.properties
 android/.idea/
 *.jks
 *.keystore
+
+# 이 컴퓨터에만 두는 것
+marketing/
+.claude/
+CLAUDE.local.md

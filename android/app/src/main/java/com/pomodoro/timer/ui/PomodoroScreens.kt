@@ -1187,7 +1187,8 @@ private fun SettingsSheet(s: TimerState, onDismiss: () -> Unit) {
             }
             Text(
                 "타이머가 도는 동안 홈 화면이나 다른 앱으로 나가면 작은 다이얼이 떠요. " +
-                    "끌어서 옮길 수 있고, 누르면 앱이 열려요. 알림창에서도 남은 시간을 볼 수 있어요.",
+                    "끌어서 옮기고, 아래 모서리를 끌어 크기를 바꿔요. X를 누르거나 화면 아래 X로 끌면 닫혀요. " +
+                    "누르면 앱이 열리고, 알림창에서도 남은 시간을 볼 수 있어요.",
                 color = Faint,
                 fontSize = 12.sp,
                 lineHeight = 18.sp,

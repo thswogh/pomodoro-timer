@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{NAME}}: 돌려서 맞추는 60분 집중 타이머</title>
+  <meta name="description" content="창을 내려도 화면 구석에 계속 떠 있는 아날로그 집중 타이머. Windows, Mac, 안드로이드 무료. 광고와 회원가입이 없어요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{NAME}}: 돌려서 맞추는 60분 집중 타이머" />
+  <meta property="og:description" content="창을 내려도 화면 구석에 계속 떠 있어요. Windows, Mac, 안드로이드 무료." />
+  <meta property="og:image" content="{{URL}}og.png" />
+  <meta property="og:url" content="{{URL}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#e53b30" />
+  <link rel="icon" href="icon.png" />
+  <link rel="canonical" href="{{URL}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap" />
+  <link rel="stylesheet" href="dial.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body data-version="{{VERSION}}" data-repo="{{REPO}}">
+  <header class="hero">
+    <nav class="top">
+      <a class="name" href="#top">{{NAME}}</a>
+      <a href="#install">설치 방법</a>
+      <a href="{{REPO}}">소스 코드</a>
+    </nav>
+
+    <div class="stage" id="top">
+      <div class="pitch">
+        <h1><span class="mins" id="mins">25분</span>만<br />집중해 볼까요?</h1>
+        <p class="lead">다이얼을 돌리고 가운데를 누르세요. 창을 내려도 작은 타이머가 화면 구석에 계속 떠 있어서, 다른 일을 하면서도 남은 시간이 보여요.</p>
+        <a class="get" id="get" href="{{REPO}}/releases/latest">무료로 다운로드</a>
+        <p class="others" id="others">
+          <a data-os="win" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-Setup-{{VERSION}}.exe">Windows</a>
+          <a data-os="mac" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-{{VERSION}}-mac-arm64.dmg">Mac (M1 이상)</a>
+          <a data-os="android" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-{{VERSION}}-android.apk">안드로이드</a>
+        </p>
+      </div>
+
+      <div class="device">
+        <div class="bezel">
+          <svg id="dial" class="dial" role="slider" tabindex="0" aria-label="집중 시간" aria-valuemin="0" aria-valuemax="60" aria-valuenow="25"></svg>
+        </div>
+        <div class="under">
+          <button class="run" id="run" type="button">시작</button>
+          <div class="colors" id="colors" role="group" aria-label="원판 색"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stay">
+      <div class="words">
+        <h2>창을 내려도 안 숨어요.</h2>
+        <p>브라우저 탭에 켜 둔 타이머는 다른 창을 열면 가려져요. 이 타이머는 집중 중에 창을 닫거나 내리면, 작아져서 화면 오른쪽 아래에 남아요. 다른 창을 열어도 그 위에 떠 있어요. 문서를 쓰든 강의를 듣든 고개만 살짝 돌리면 돼요.</p>
+      </div>
+      <div class="desk" role="img" aria-label="문서 창 위, 화면 오른쪽 아래에 작은 타이머가 떠 있는 컴퓨터 화면">
+        <div class="win" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>기말 리포트</span></div>
+          <div class="doc">
+            <b>도시의 밤은 왜 더 더울까</b>
+            <p>해가 진 뒤에도 도심의 기온은 천천히 떨어진다. 낮 동안 아스팔트와 콘크리트가 품은 열이 밤까지 이어지기 때문이다.</p>
+            <p>녹지가 많은 곳과 비교하면 차이가 더 뚜렷하다. 나무는 그늘을 만들고, 잎에서 물이 증발하면서 주변의 열을 가져간다.</p>
+            <p>이 글에서는 우리 동네 세 곳의 기온을 직접 재고<span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="task" aria-hidden="true"></div>
+        <div class="mini" id="deskMini" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="done">
+      <figure class="screen">
+        <video id="demo" muted loop playsinline preload="metadata" poster="demo-poster.jpg" width="760" height="1560" aria-label="집중이 끝나면 토마토가 오늘 개수로 날아가는 앱 화면">
+          <source src="demo.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <div class="words">
+        <h2>끝까지 하면 토마토 하나.</h2>
+        <p>집중 시간을 채우면 토마토가 튀어나와 오늘 개수에 쌓여요. 할 일을 골라 두면 어떤 일에 몇 번 집중했는지도 남아요.</p>
+        <dl>
+          <div><dt>쉬는 시간도 알아서</dt><dd>집중이 끝나면 짧은 휴식, 네 번 끝나면 긴 휴식으로 넘어가요. 길이는 바꿀 수 있어요.</dd></div>
+          <div><dt>집중할 때만 나는 소리</dt><dd>빗소리, 시계 째깍, 백색소음. 집중이 멈추면 소리도 멈춰요.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="streak">
+      <div class="words">
+        <h2>하루 하나면 이어져요.</h2>
+        <p>집중한 날이 한 칸씩 채워져요. 며칠째 이어 가는지, 가장 길게는 며칠이었는지 한눈에 보여요.</p>
+      </div>
+      <img src="history.jpg" width="656" height="442" loading="lazy" alt="최근 19주 동안 집중한 날을 색으로 채운 기록 화면" />
+    </section>
+
+    <section class="phone">
+      <h2>폰은 책상 위에 세워 두세요.</h2>
+      <p>화면 가득 다이얼만 남는 전체화면 타이머예요. 화면이 꺼지지 않아서 실물 타이머처럼 쓸 수 있어요.</p>
+      <img class="wide" src="phone-full.jpg" width="1200" height="540" loading="lazy" alt="가로로 눕힌 폰에 큰 다이얼과 남은 시간이 보이는 전체화면 타이머" />
+      <div class="pop">
+        <div class="words">
+          <h3>폰을 써야 할 땐 작게 띄워요.</h3>
+          <p>다른 앱을 열면 작은 다이얼이 위에 떠요. 모서리를 끌어 크기를 바꾸고, 필요 없으면 X를 누르거나 화면 아래로 끌어서 닫아요.</p>
+        </div>
+        <img src="phone-float.jpg" width="540" height="1200" loading="lazy" alt="필기 화면 위에 작은 다이얼이 떠 있는 안드로이드 화면" />
+        <img src="phone-float-big.jpg" width="540" height="1200" loading="lazy" alt="같은 화면에서 다이얼을 크게 키운 모습" />
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <h2>설치 방법</h2>
+      <p class="why">개인이 만든 무료 앱이라 유료 인증서가 없어요. 그래서 처음 설치할 때 경고가 한 번 떠요. 아래 순서대로 넘어가면 돼요.</p>
+
+      <details data-os="win">
+        <summary>Windows 10, 11</summary>
+        <ol>
+          <li><a data-os="win" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-Setup-{{VERSION}}.exe">설치 파일</a>을 받아 실행해요.</li>
+          <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보</b>, <b>실행</b>을 차례로 눌러요.</li>
+          <li><b>설치</b>를 누르면 바탕화면에 바로가기가 생겨요.</li>
+        </ol>
+      </details>
+      <details data-os="mac">
+        <summary>Mac (M1 이상)</summary>
+        <ol>
+          <li><a data-os="mac" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-{{VERSION}}-mac-arm64.dmg">DMG 파일</a>을 열고 앱을 응용 프로그램 폴더로 옮겨요.</li>
+          <li>앱을 한 번 실행하고, 경고가 뜨면 <b>완료</b>를 눌러 닫아요.</li>
+          <li><b>시스템 설정</b>의 <b>개인정보 보호 및 보안</b>에서 아래로 내려 <b>그래도 열기</b>를 눌러요.</li>
+        </ol>
+        <p>"손상되었기 때문에 열 수 없습니다"라고 나오면 <a href="{{REPO}}#-macos-설치-방법">자세한 해결 방법</a>을 보세요. 인텔 Mac은 지원하지 않아요.</p>
+      </details>
+      <details data-os="android">
+        <summary>안드로이드 8.0 이상</summary>
+        <ol>
+          <li>폰에서 <a data-os="android" href="{{REPO}}/releases/download/v{{VERSION}}/Pomodoro-{{VERSION}}-android.apk">APK 파일</a>을 받아 눌러요.</li>
+          <li>설치가 막히면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와요.</li>
+          <li><b>설치</b>를 눌러요. Play 프로텍트가 막으면 <b>세부정보 더보기</b>, <b>무시하고 설치</b>를 차례로 눌러요.</li>
+        </ol>
+        <p>갤럭시에서 알림이 늦게 오면 <a href="{{REPO}}#-안드로이드-갤럭시-설치-방법">배터리 설정</a>을 바꿔 주세요.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p class="promise">광고도 회원가입도 없어요. 할 일과 기록은 내 기기에만 저장돼요.</p>
+    <p>소스 코드는 <a href="{{REPO}}">GitHub</a>에 공개되어 있어요. 불편한 점이나 바라는 기능은 <a href="{{REPO}}/issues">여기에 남겨 주세요</a>.</p>
+    <p class="legal">Pomodoro® 와 The Pomodoro Technique® 는 Francesco Cirillo의 등록 상표예요. 이 앱은 상표권자와 관계가 없어요.</p>
+  </footer>
+
+  <div class="mini follow" id="follow" hidden></div>
+
+  <script src="dial.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

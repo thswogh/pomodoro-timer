@@ -1,0 +1,57 @@
+/* 아날로그 다이얼 공통 스타일 */
+.bezel {
+  background: linear-gradient(160deg, #2a2b2f 0%, #121214 55%, #0a0a0b 100%);
+  border-radius: 44px;
+  padding: 13px;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+}
+.dial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.dial-face {
+  fill: #f6f6f3;
+  stroke: #dcdcd6;
+  stroke-width: 2;
+}
+.dial-well { fill: #ffffff; }
+.dial-disc {
+  fill: #e53b30;
+  transition: fill 0.4s;
+}
+.dial-ticks line { stroke: #26262a; stroke-linecap: butt; }
+.dial-ticks .minor { stroke-width: 1.4; }
+.dial-ticks .major { stroke-width: 3.2; }
+.dial-nums text {
+  fill: #2a2a2e;
+  font: 500 19px -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.dial-badge {
+  fill: #6b6b70;
+  font: 600 10px -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.dial-knob { cursor: pointer; }
+.knob-shadow { fill: rgba(0, 0, 0, 0.22); filter: blur(3px); }
+.knob-body { fill: #fbfbf9; stroke: #d2d2cc; stroke-width: 1.5; }
+.knob-grip {
+  fill: none;
+  stroke: #dedcd5;
+  stroke-width: 5;
+  stroke-dasharray: 2.2 2.6;
+}
+.knob-cap { fill: #ffffff; stroke: #e6e5df; stroke-width: 1; }
+.knob-icon { fill: #8d8d92; transition: fill 0.2s; }
+.dial-knob:hover .knob-icon { fill: #3a3a3e; }
+.dial-knob:hover .knob-body { fill: #ffffff; }
+.icon-pause { display: none; }
+.running .icon-play { display: none; }
+.running .icon-pause { display: inline; }
